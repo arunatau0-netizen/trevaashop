@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trevaashop — Fashion Wanita &amp; Pria | trevaa.my.id</title>
+<meta name="description" content="Trevaashop — fashion wanita dan pria premium. Dress, blouse, batik, kemeja linen, hoodie, tas, dan sneakers. Gratis ongkir belanja di atas Rp500.000.">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#/" data-nav="home">TREVAASHOP</a>
+    <nav class="nav">
+      <a href="#/" data-nav="home">Beranda</a>
+      <a href="#/katalog" data-nav="catalog">Katalog</a>
+      <a href="#/riwayat" data-nav="orders">Riwayat Pesanan</a>
+      <a href="#/admin" data-nav="admin">Admin</a>
+    </nav>
+    <div class="top-actions">
+      <label class="search-box"><input id="qTop" type="search" placeholder="Cari dress, kemeja, sneakers…" aria-label="Cari produk"><button id="btnSearchTop" type="button">Cari</button></label>
+      <button id="btnCart" class="cart-btn" type="button">🛍 Keranjang <span id="cartCount" class="badge">0</span></button>
+    </div>
+  </div>
+  <div class="promo-strip">✦ GRATIS ONGKIR min. belanja Rp500.000 &nbsp;•&nbsp; DISKON 20% KOLEKSI BARU kode: TREVA20 &nbsp;•&nbsp; Pengiriman 1–3 hari kerja ✦</div>
+</header>
+
+<main class="wrap">
+  <!-- HOME -->
+  <section id="view-home" class="view">
+    <div class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Koleksi Baru 2026</p>
+        <h1>Gaya Premium,<br>Harga Bersahabat.</h1>
+        <p>Fashion wanita &amp; pria pilihan — dress, blouse, batik, kemeja linen, hoodie, tas, dan sneakers. Kualitas butik, nyaman dipakai setiap hari.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#/katalog">Belanja Sekarang</a>
+          <a class="btn ghost" href="#/katalog" data-cat-link="Wanita">Koleksi Wanita</a>
+          <a class="btn ghost" href="#/katalog" data-cat-link="Pria">Koleksi Pria</a>
+        </div>
+        <p class="hero-note">Pembayaran: Transfer Bank • QRIS • COD &nbsp;|&nbsp; Pengiriman: Reguler • Express • Instan</p>
+      </div>
+      <div class="hero-img"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1200&auto=format&fit=crop" alt="Koleksi fashion Trevaashop"></div>
+    </div>
+    <div class="usp">
+      <div><strong>🚚 Gratis Ongkir</strong><span>Min. Rp500.000</span></div>
+      <div><strong>↩️ Tukar Mudah</strong><span>7 hari penukaran ukuran</span></div>
+      <div><strong>🔒 Bayar Aman</strong><span>Transfer, QRIS, COD</span></div>
+      <div><strong>⭐ 4.9/5</strong><span>dari 1.200+ pembeli</span></div>
+    </div>
+    <h2 class="sec-title">Paling Laris Minggu Ini</h2>
+    <div id="bestGrid" class="grid"></div>
+    <div class="banner2">
+      <div><h2>Sale Akhir Bulan — Diskon s.d. 20%</h2><p>Gunakan kode <strong>TREVA20</strong> saat checkout. Berlaku untuk semua koleksi baru.</p></div>
+      <a class="btn primary" href="#/katalog">Lihat Semua Produk</a>
+    </div>
+  </section>
+
+  <!-- CATALOG -->
+  <section id="view-catalog" class="view" hidden>
+    <h1 class="page-title">Katalog Produk</h1>
+    <p class="muted">14 produk awal Trevaashop. Filter, urutkan, dan cari sesuai kebutuhanmu.</p>
+    <div class="filters">
+      <div class="chips" id="catChips">
+        <button data-cat="Semua" class="chip active" type="button">Semua</button>
+        <button data-cat="Wanita" class="chip" type="button">Wanita</button>
+        <button data-cat="Pria" class="chip" type="button">Pria</button>
+        <button data-cat="Aksesoris" class="chip" type="button">Aksesoris</button>
+      </div>
+      <input id="q" type="search" placeholder="Cari produk…" aria-label="Cari produk">
+      <select id="priceFilter" aria-label="Filter harga">
+        <option value="all">Semua harga</option>
+        <option value="lt200">&lt; Rp200.000</option>
+        <option value="200-400">Rp200.000 – Rp400.000</option>
+        <option value="gt400">&gt; Rp400.000</option>
+      </select>
+      <select id="sortBy" aria-label="Urutkan">
+        <option value="featured">Unggulan</option>
+        <option value="price-asc">Harga: Termurah</option>
+        <option value="price-desc">Harga: Termahal</option>
+        <option value="name">Nama A–Z</option>
+        <option value="rating">Rating Tertinggi</option>
+      </select>
+    </div>
+    <p id="resultCount" class="muted"></p>
+    <div id="grid" class="grid"></div>
+    <p id="emptyState" class="empty" hidden>Tidak ada produk yang cocok. Coba kata kunci atau filter lain.</p>
+  </section>
+
+  <!-- ORDERS -->
+  <section id="view-orders" class="view" hidden>
+    <h1 class="page-title">Riwayat Pesanan</h1>
+    <p class="muted">Lacak pesananmu dengan email, nomor HP, atau kode pesanan (contoh: TRV-XXXX).</p>
+    <div class="filters"><input id="qOrder" type="search" placeholder="Masukkan email / HP / kode pesanan…"><button id="btnFindOrder" class="btn primary" type="button">Lacak Pesanan</button><button id="btnShowAllOrders" class="btn ghost" type="button">Tampilkan Semua (perangkat ini)</button></div>
+    <div id="orderList" class="order-list"></div>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="view-admin" class="view" hidden>
+    <h1 class="page-title">Dashboard Admin</h1>
+    <p class="muted">Demo admin Trevaashop. Data tersimpan di perangkat ini (localStorage) sampai Supabase dikonfigurasi — lihat <code>README.md</code>. Kata sandi demo: <strong>admin123</strong></p>
+    <div id="adminLogin" class="card">
+      <label>Kata sandi admin <input id="adminPass" type="password" placeholder="admin123" autocomplete="off"></label>
+      <button id="btnAdminLogin" class="btn primary" type="button">Masuk Admin</button>
+      <p id="adminLoginMsg" class="muted"></p>
+    </div>
+    <div id="adminPanel" hidden>
+      <div class="stats">
+        <div class="stat"><span>Omzet</span><strong id="statRevenue">Rp0</strong></div>
+        <div class="stat"><span>Total Pesanan</span><strong id="statOrders">0</strong></div>
+        <div class="stat"><span>Produk</span><strong id="statProducts">0</strong></div>
+        <div class="stat"><span>Pelanggan</span><strong id="statCustomers">0</strong></div>
+      </div>
+      <div class="admin-grid">
+        <div class="card"><h3>Penjualan 7 Hari Terakhir</h3><div id="chart" class="chart"></div><p id="chartNote" class="muted"></p></div>
+        <div class="card"><h3>Produk Terlaris</h3><ol id="topProducts"></ol><h3 style="margin-top:18px">Stok Menipis (&lt; 6)</h3><ul id="lowStock"></ul></div>
+      </div>
+      <div class="card">
+        <h3>Kelola Produk</h3>
+        <form id="productForm" class="form-grid">
+          <input type="hidden" id="pfId">
+          <label>Nama <input id="pfName" required></label>
+          <label>Kategori <select id="pfCategory"><option>Wanita</option><option>Pria</option><option>Aksesoris</option></select></label>
+          <label>Harga (Rp) <input id="pfPrice" type="number" min="0" required></label>
+          <label>Stok <input id="pfStock" type="number" min="0" required></label>
+          <label>Ukuran (pisah koma) <input id="pfSizes" placeholder="S, M, L, XL"></label>
+          <label class="span2">URL Foto <input id="pfImage" placeholder="https://images.unsplash.com/…"></label>
+          <label class="span2">Deskripsi <input id="pfDesc"></label>
+          <button class="btn primary" type="submit">Simpan Produk</button>
+          <button id="btnResetProduct" class="btn ghost" type="button">Reset Form</button>
+        </form>
+        <div class="table-wrap"><table class="table"><thead><tr><th>Produk</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Aksi</th></tr></thead><tbody id="adminProductRows"></tbody></table></div>
+      </div>
+      <div class="card">
+        <h3>Pesanan Masuk</h3>
+        <div class="table-wrap"><table class="table"><thead><tr><th>Kode</th><th>Pelanggan</th><th>Total</th><th>Status</th><th>Ubah Status</th></tr></thead><tbody id="adminOrderRows"></tbody></table></div>
+      </div>
+      <div class="card"><h3>Pelanggan</h3><div class="table-wrap"><table class="table"><thead><tr><th>Nama</th><th>Email</th><th>HP</th><th>Pesanan</th></tr></thead><tbody id="adminCustomerRows"></tbody></table></div></div>
+      <button id="btnAdminLogout" class="btn ghost" type="button">Keluar Admin</button>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap"><strong>TREVAASHOP</strong><p>Fashion wanita &amp; pria • trevaa.my.id • Gratis ongkir min. Rp500.000 • Tukar ukuran 7 hari</p><p class="muted">© 2026 Trevaashop. Situs demo siap GitHub Pages + Supabase.</p></div></footer>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div id="productModal" class="modal" hidden><div class="modal-card">
+  <button class="modal-x" data-close type="button">✕</button>
+  <img id="pmImg" src="" alt="">
+  <div class="pm-body">
+    <p id="pmCat" class="muted"></p><h2 id="pmName"></h2>
+    <p id="pmPrice" class="price"></p><p id="pmRating" class="muted"></p>
+    <p id="pmDesc"></p>
+    <label>Ukuran <select id="pmSize"></select></label>
+    <label>Jumlah <input id="pmQty" type="number" min="1" value="1"></label>
+    <p id="pmStock" class="muted"></p>
+    <button id="pmAdd" class="btn primary" type="button">+ Tambah ke Keranjang</button>
+  </div>
+</div></div>
+
+<!-- CART DRAWER -->
+<div id="cartDrawer" class="drawer" hidden><div class="drawer-card">
+  <button class="modal-x" data-close-cart type="button">✕</button>
+  <h2>Keranjang Belanja</h2>
+  <div id="cartItems"></div>
+  <p class="muted">Gratis ongkir untuk subtotal ≥ Rp500.000 (pengiriman Reguler).</p>
+  <p class="total-line">Subtotal: <strong id="cartSubtotal">Rp0</strong></p>
+  <button id="btnCheckout" class="btn primary" type="button">Lanjut ke Checkout →</button>
+  <button id="btnClearCart" class="btn ghost" type="button">Kosongkan Keranjang</button>
+</div></div>
+
+<!-- CHECKOUT MODAL -->
+<div id="checkoutModal" class="modal" hidden><div class="modal-card wide">
+  <button class="modal-x" data-close type="button">✕</button>
+  <h2>Checkout</h2>
+  <form id="checkoutForm" class="form-grid">
+    <label>Nama Lengkap * <input id="cfName" required></label>
+    <label>Email * <input id="cfEmail" type="email" required></label>
+    <label>No. HP / WhatsApp * <input id="cfPhone" type="tel" required></label>
+    <label class="span2">Alamat Lengkap * <input id="cfAddress" required placeholder="Jalan, nomor rumah, RT/RW"></label>
+    <label>Kota * <input id="cfCity" required></label>
+    <label>Kode Pos * <input id="cfZip" required></label>
+    <label>Pengiriman * <select id="cfShipping"><option value="Reguler|15000">Reguler — Rp15.000 (1–3 hari)</option><option value="Express|30000">Express — Rp30.000 (1 hari)</option><option value="Instan|25000">Instan — Rp25.000 (3–6 jam, Jabodetabek)</option></select></label>
+    <label>Pembayaran * <select id="cfPayment"><option>Transfer Bank (BCA / Mandiri)</option><option>QRIS</option><option>COD (Bayar di Tempat)</option></select></label>
+    <label class="span2">Catatan <input id="cfNote" placeholder="Opsional"></label>
+    <label class="span2">Kode Diskon <input id="cfPromo" placeholder="TREVA20 = diskon 20%"></label>
+  </form>
+  <div id="checkoutSummary" class="summary"></div>
+  <button id="btnPlaceOrder" class="btn primary" type="button">Buat Pesanan</button>
+  <p id="checkoutMsg" class="muted"></p>
+</div></div>
+
+<!-- SUCCESS MODAL -->
+<div id="successModal" class="modal" hidden><div class="modal-card">
+  <button class="modal-x" data-close type="button">✕</button>
+  <h2>✅ Pesanan Berhasil!</h2>
+  <p>Terima kasih sudah berbelanja di Trevaashop.</p>
+  <p>Kode pesanan: <strong id="successCode"></strong></p>
+  <p id="successTotal"></p>
+  <p class="muted">Simpan kode ini untuk melacak pesanan di menu Riwayat Pesanan.</p>
+  <button id="btnGoOrders" class="btn primary" type="button">Lihat Riwayat Pesanan</button>
+</div></div>
+
+<div id="toast" class="toast" hidden></div>
+<script src="supabase/config.js" onerror="console.info('Supabase config.js belum ada — memakai localStorage.')"></script>
+<script src="app.js"></script>
+</body>
+</html>
