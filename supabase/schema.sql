@@ -72,6 +72,12 @@ alter table order_items enable row level security;
 
 drop policy if exists "products_read_public" on products;
 create policy "products_read_public" on products for select using (true);
+-- Admin demo di situs statis memakai anon key untuk simpan produk
+-- (tambah/edit dari Admin) dan ubah stok setelah checkout:
+drop policy if exists "products_insert_public" on products;
+create policy "products_insert_public" on products for insert with check (true);
+drop policy if exists "products_update_public" on products;
+create policy "products_update_public" on products for update using (true) with check (true);
 
 drop policy if exists "customers_insert_public" on customers;
 create policy "customers_insert_public" on customers for insert with check (true);
@@ -82,6 +88,9 @@ drop policy if exists "orders_insert_public" on orders;
 create policy "orders_insert_public" on orders for insert with check (true);
 drop policy if exists "orders_read_public" on orders;
 create policy "orders_read_public" on orders for select using (true);
+-- Admin demo: ubah status pesanan dari Admin memakai anon key:
+drop policy if exists "orders_update_public" on orders;
+create policy "orders_update_public" on orders for update using (true) with check (true);
 
 drop policy if exists "order_items_insert_public" on order_items;
 create policy "order_items_insert_public" on order_items for insert with check (true);
