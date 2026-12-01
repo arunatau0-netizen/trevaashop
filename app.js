@@ -274,23 +274,49 @@
   $('adminProductRows').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     var editId = b.getAttribute('data-edit'), delId = b.getAttribute('data-delp');
-    if (editId) { var p = products.find(function (x) { return x.id === editId; }); $('pfId').value = p.id; $('pfName').value = p.name; $('pfCategory').value = p.category; $('pfPrice').value = p.price; $('pfStock').value = p.stock; $('pfSizes').value = p.sizes.join(', '); $('pfImage').value = p.image; $('pfDesc').value = p.desc; window.scrollTo(0, 0); }
+    if (editId) { var p = products.find(function (x) { return x.id === editId; }); $('pfId').value = p.id; $('pfName').value = p.name; $('pfCategory').value = p.category; $('pfPrice').value = p.price; $('pfStock').value = p.stock; $('pfSizes').value = p.sizes.join(', '); $('pfImage').value = p.image; $('pfDesc').value = p.desc; uploadedImage = ''; $('pfFile').value = ''; showPreview(p.image); window.scrollTo(0, 0); }
     if (delId) { if (confirm('Hapus produk ini?')) { products = products.filter(function (x) { return x.id !== delId; }); write(LS.products, products); renderAdmin(); renderCatalog(); renderBest(); } }
   });
   $('adminOrderRows').addEventListener('change', function (e) {
     var s = e.target.closest('[data-status]'); if (!s) return;
     var o = orders.find(function (x) { return x.code === s.getAttribute('data-status'); }); if (o) { o.status = s.value; write(LS.orders, orders); renderAdmin(); toast('Status ' + o.code + ' diubah ke ' + o.status); }
   });
+  // Upload foto produk dari galeri/perangkat (Admin) — disimpan sebagai data URL,
+  // foto diperkecil otomatis (maks. 900px, JPEG) supaya muat di penyimpanan lokal.
+  var uploadedImage = '';
+  function showPreview(src) { var im = $('pfPreview'); if (src) { im.src = src; im.hidden = false; } else { im.removeAttribute('src'); im.hidden = true; } }
+  function resizeImage(file, done) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var max = 900, w = img.width, h = img.height;
+        if (w > max || h > max) { var s = Math.min(max / w, max / h); w = Math.round(w * s); h = Math.round(h * s); }
+        var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+        var ctx = cv.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+        done(cv.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = function () { done(reader.result); };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+  $('pfFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    if (f.type.indexOf('image/') !== 0) { toast('Pilih file gambar ya.'); this.value = ''; return; }
+    resizeImage(f, function (dataUrl) { uploadedImage = dataUrl; showPreview(dataUrl); toast('Foto dipilih.'); });
+  });
   $('productForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var id = $('pfId').value || ('P' + Date.now().toString().slice(-4));
-    var data = { id: id, name: $('pfName').value.trim(), category: $('pfCategory').value, price: parseInt($('pfPrice').value, 10) || 0, stock: parseInt($('pfStock').value, 10) || 0, sizes: $('pfSizes').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean), rating: 4.8, sold: 0, image: $('pfImage').value.trim() || U('photo-1445205170230-053b83016050'), desc: $('pfDesc').value.trim() || 'Produk Trevaashop.' };
+    var data = { id: id, name: $('pfName').value.trim(), category: $('pfCategory').value, price: parseInt($('pfPrice').value, 10) || 0, stock: parseInt($('pfStock').value, 10) || 0, sizes: $('pfSizes').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean), rating: 4.8, sold: 0, image: uploadedImage || $('pfImage').value.trim() || U('photo-1445205170230-053b83016050'), desc: $('pfDesc').value.trim() || 'Produk Trevaashop.' };
     var idx = products.findIndex(function (x) { return x.id === id; });
     if (idx > -1) { data.sold = products[idx].sold; data.rating = products[idx].rating; products[idx] = data; } else products.push(data);
-    write(LS.products, products); e.target.reset(); $('pfId').value = '';
+    write(LS.products, products); e.target.reset(); $('pfId').value = ''; uploadedImage = ''; showPreview('');
     renderAdmin(); renderCatalog(); renderBest(); toast('Produk disimpan.');
   });
-  $('btnResetProduct').addEventListener('click', function () { $('productForm').reset(); $('pfId').value = ''; });
+  $('btnResetProduct').addEventListener('click', function () { $('productForm').reset(); $('pfId').value = ''; uploadedImage = ''; showPreview(''); });
 
   // Try Supabase products first (if configured), otherwise keep local seed
   if (SUPA) {

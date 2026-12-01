@@ -127,7 +127,8 @@
           <label>Harga (Rp) <input id="pfPrice" type="number" min="0" required></label>
           <label>Stok <input id="pfStock" type="number" min="0" required></label>
           <label>Ukuran (pisah koma) <input id="pfSizes" placeholder="S, M, L, XL"></label>
-          <label class="span2">URL Foto <input id="pfImage" placeholder="https://images.unsplash.com/…"></label>
+          <label class="span2">Foto Produk <input id="pfFile" type="file" accept="image/*"><span class="muted" style="font-weight:400">Pilih foto dari galeri / perangkat. Foto otomatis diperkecil supaya cepat dimuat.</span><img id="pfPreview" class="pf-preview" alt="" hidden></label>
+          <label class="span2">atau URL Foto <input id="pfImage" placeholder="https://images.unsplash.com/…"></label>
           <label class="span2">Deskripsi <input id="pfDesc"></label>
           <button class="btn primary" type="submit">Simpan Produk</button>
           <button id="btnResetProduct" class="btn ghost" type="button">Reset Form</button>
