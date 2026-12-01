@@ -1,8 +1,17 @@
 -- Trevaashop — Supabase (Postgres) schema
 -- Jalankan di Supabase Dashboard > SQL Editor > New query, lalu Run.
 -- Gratis (Free tier) sudah cukup untuk toko ini.
+-- Script ini mereset keempat tabel toko (products, customers, orders,
+-- order_items) supaya kolomnya persis seperti yang dipakai situs, lalu
+-- membuat bucket foto product-images. Aman dijalankan ulang: belum ada
+-- pesanan asli di Supabase sebelum toko tersambung.
 
-create table if not exists products (
+drop table if exists order_items cascade;
+drop table if exists orders cascade;
+drop table if exists customers cascade;
+drop table if exists products cascade;
+
+create table products (
   id text primary key,
   name text not null,
   category text not null check (category in ('Wanita','Pria','Aksesoris')),
@@ -16,7 +25,7 @@ create table if not exists products (
   created_at timestamptz not null default now()
 );
 
-create table if not exists customers (
+create table customers (
   id uuid primary key default gen_random_uuid(),
   name text not null,
   email text not null,
@@ -26,7 +35,7 @@ create table if not exists customers (
   unique (email)
 );
 
-create table if not exists orders (
+create table orders (
   id uuid primary key default gen_random_uuid(),
   code text not null unique,
   customer_name text not null,
@@ -43,7 +52,7 @@ create table if not exists orders (
   created_at timestamptz not null default now()
 );
 
-create table if not exists order_items (
+create table order_items (
   id uuid primary key default gen_random_uuid(),
   order_id uuid not null references orders(id) on delete cascade,
   product_id text not null references products(id),
@@ -57,6 +66,14 @@ create table if not exists order_items (
 create index if not exists idx_orders_email on orders (email);
 create index if not exists idx_orders_code on orders (code);
 create index if not exists idx_order_items_order on order_items (order_id);
+
+-- Hak akses dasar untuk anon key (tanpa ini, RLS saja tidak cukup dan
+-- API mengembalikan "permission denied"). Kebijakan RLS di bawah yang
+-- membatasi apa yang boleh dilakukan.
+grant select, insert, update on products to anon, authenticated;
+grant select, insert on customers to anon, authenticated;
+grant select, insert, update on orders to anon, authenticated;
+grant select, insert on order_items to anon, authenticated;
 
 -- Row Level Security (RLS) — demo toko yang aman untuk anon key:
 -- * Semua orang boleh MEMBACA produk (katalog publik).
@@ -114,3 +131,15 @@ insert into products (id, name, category, price, stock, sizes, rating, sold, ima
 ('P13','Dress Satin Pesta','Wanita',429000,7,array['S','M','L'],4.9,33,'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?q=80&w=800&auto=format&fit=crop','Dress satin pesta dengan kilau lembut.'),
 ('P14','Kemeja Batik Pria','Pria',299000,11,array['M','L','XL','XXL'],4.8,45,'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=800&auto=format&fit=crop','Kemeja batik pria motif modern, katun adem.')
 on conflict (id) do nothing;
+
+-- Bucket foto produk (dipakai Admin saat upload foto dari galeri)
+insert into storage.buckets (id, name, public)
+values ('product-images', 'product-images', true)
+on conflict (id) do nothing;
+
+drop policy if exists "product_images_public_read" on storage.objects;
+create policy "product_images_public_read" on storage.objects
+  for select using (bucket_id = 'product-images');
+drop policy if exists "product_images_anon_upload" on storage.objects;
+create policy "product_images_anon_upload" on storage.objects
+  for insert with check (bucket_id = 'product-images');
