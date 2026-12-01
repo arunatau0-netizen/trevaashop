@@ -360,6 +360,33 @@
     supaGet('products', '?select=*&order=name').then(function (rows) {
       if (rows && rows.length) { products = rows.map(function (r) { return { id: r.id || r.sku, name: r.name, category: r.category, price: Number(r.price), stock: Number(r.stock), sizes: r.sizes || ['M', 'L'], rating: Number(r.rating || 4.8), sold: Number(r.sold || 0), image: r.image_url || r.image, desc: r.description || '' }; }); write(LS.products, products); renderCatalog(); renderBest(); }
     }).catch(function () { /* fallback local — sudah dimuat */ });
+    // Orders + customers from Supabase, merged with local data, so orders
+    // placed on another device also show up here (Admin + Riwayat Pesanan).
+    // Local-only orders (e.g. made before Supabase was connected) are kept.
+    supaGet('orders', '?select=*,order_items(*)&order=created_at.desc').then(function (rows) {
+      if (!rows) return;
+      var online = rows.map(function (r) {
+        return { code: r.code, customer_name: r.customer_name, email: r.email, phone: r.phone || '', address: r.address || '', shipping: r.shipping || '', payment: r.payment || '', items: (r.order_items || []).map(function (it) { return { id: it.product_id, name: it.product_name, size: it.size || '', qty: Number(it.qty), price: Number(it.price) }; }), subtotal: Number(r.subtotal || 0), discount: Number(r.discount || 0), shipping_cost: Number(r.shipping_cost || 0), total: Number(r.total || 0), status: r.status, created_at: r.created_at };
+      });
+      var seen = {};
+      online.forEach(function (o) { seen[o.code] = true; });
+      orders.forEach(function (o) { if (!seen[o.code]) online.push(o); });
+      orders = online;
+      write(LS.orders, orders);
+      renderOrders('');
+      if (adminAuthed) renderAdmin();
+    }).catch(function () { /* fallback local — sudah dimuat */ });
+    supaGet('customers', '?select=*&order=name').then(function (rows) {
+      if (!rows) return;
+      var online = rows.map(function (r) { return { name: r.name, email: r.email, phone: r.phone || '', orders: 0 }; });
+      var byEmail = {};
+      online.forEach(function (c) { byEmail[c.email] = c; });
+      orders.forEach(function (o) { var c = byEmail[o.email]; if (c) c.orders = (c.orders || 0) + 1; });
+      customers.forEach(function (c) { if (!byEmail[c.email]) online.push({ name: c.name, email: c.email, phone: c.phone || '', orders: c.orders || 0 }); });
+      customers = online;
+      write(LS.customers, customers);
+      if (adminAuthed) renderAdmin();
+    }).catch(function () { /* fallback local — sudah dimuat */ });
   }
 
   renderBest(); renderCatalog(); updateCartCount(); renderCart(); route();
