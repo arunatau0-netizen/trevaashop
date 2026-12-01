@@ -276,8 +276,8 @@
   /* ---- Admin ---- */
   var adminAuthed = false;
   $('btnAdminLogin').addEventListener('click', function () {
-    if ($('adminPass').value === 'admin123') { adminAuthed = true; $('adminLogin').hidden = true; $('adminPanel').hidden = false; renderAdmin(); }
-    else $('adminLoginMsg').textContent = 'Kata sandi salah. Demo: admin123';
+    if ($('adminPass').value === 'Trevaa09') { adminAuthed = true; $('adminLogin').hidden = true; $('adminPanel').hidden = false; renderAdmin(); }
+    else $('adminLoginMsg').textContent = 'Kata sandi salah.';
   });
   $('btnAdminLogout').addEventListener('click', function () { adminAuthed = false; $('adminPanel').hidden = true; $('adminLogin').hidden = false; $('adminPass').value = ''; });
   function renderAdmin() {

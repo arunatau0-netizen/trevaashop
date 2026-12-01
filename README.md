@@ -17,7 +17,7 @@ Tanpa build step — cukup push file-file ini ke repo GitHub, aktifkan Pages.
   gratis ongkir Reguler untuk subtotal ≥ Rp500.000
 - Halaman sukses dengan kode pesanan format `TRV-XXXX`
 - Riwayat pesanan: cari via email / nomor HP / kode pesanan
-- Dashboard Admin (kata sandi demo: `admin123`): statistik omzet, grafik penjualan
+- Dashboard Admin (kata sandi diatur pemilik toko): statistik omzet, grafik penjualan
   7 hari, produk terlaris, peringatan stok menipis, CRUD produk, ubah status
   pesanan (Diproses → Dikirim → Selesai / Dibatalkan), daftar pelanggan
 
@@ -104,7 +104,7 @@ memakai `service_role` key di website publik.
 node --check app.js
 python3 -m http.server 8000
 # buka http://localhost:8000 — coba: cari produk, tambah ke keranjang,
-# checkout dengan kode TREVA20, lacak pesanan, masuk Admin (admin123)
+# checkout dengan kode TREVA20, lacak pesanan, masuk Admin
 ```
 
 ## Catatan
