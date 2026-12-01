@@ -71,7 +71,7 @@ create index if not exists idx_order_items_order on order_items (order_id);
 -- API mengembalikan "permission denied"). Kebijakan RLS di bawah yang
 -- membatasi apa yang boleh dilakukan.
 grant select, insert, update on products to anon, authenticated;
-grant select, insert on customers to anon, authenticated;
+grant select, insert, update on customers to anon, authenticated; -- upsert pelanggan butuh UPDATE juga
 grant select, insert, update on orders to anon, authenticated;
 grant select, insert on order_items to anon, authenticated;
 
